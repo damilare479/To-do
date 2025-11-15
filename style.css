@@ -1,0 +1,553 @@
+/* style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+
+body {
+  background: linear-gradient(to bottom right, #f5f7fa, #dfe9f3);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  background: #4e73df;
+  color: white;
+  width: 100%;
+  text-align: center;
+  padding: 2rem 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* behind all content */
+}
+
+
+header h1 {
+  font-size: 2rem;
+}
+
+.add-task {
+  margin: 2rem 0;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.add-task input, .add-task select {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #4e73df;
+  outline: none;
+  transition: 0.3s;
+}
+
+.add-task input:focus, .add-task select:focus {
+  border-color: #2e59d9;
+}
+
+.add-task button {
+  padding: 0.5rem 1rem;
+  background: #4e73df;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-task button:hover {
+  transform: scale(1.05);
+  background: #2e59d9;
+}
+
+.progress {
+  width: 90%;
+  max-width: 600px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: #1cc88a;
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
+}
+
+.filter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter button {
+  padding: 0.3rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #e0e0e0;
+  transition: 0.3s;
+}
+
+.filter button.active {
+  background: #4e73df;
+  color: white;
+}
+
+.filter button:hover {
+  background: #2e59d9;
+  color: white;
+}
+
+#taskList {
+  list-style: none;
+  width: 90%;
+  max-width: 600px;
+}
+
+.task-item {
+  background: #fff;
+  padding: 1rem 1.5rem;
+  margin-bottom: 0.8rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeIn 0.5s forwards;
+  transition: all 0.4s ease;
+}
+
+.task-item.completed {
+  background: #d1ffd1;
+  text-decoration: line-through;
+  color: #666;
+  transform: scale(0.95);
+  opacity: 0.6;
+}
+
+.task-item .category {
+  font-size: 0.9rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: #e0e0e0;
+  margin-right: 1rem;
+  transition: background 0.3s;
+}
+
+.task-actions button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-left: 0.5rem;
+  transition: 0.3s;
+}
+
+.task-actions button.complete {
+  color: #1cc88a;
+}
+
+.task-actions button.delete {
+  color: #e74a3b;
+}
+
+.task-actions button:hover.complete {
+  transform: scale(1.2);
+  color: #17a673;
+}
+
+.task-actions button:hover.delete {
+  transform: scale(1.2);
+  color: #c12b1f;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Add-task and filter buttons */
+.add-task button,
+.filter button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #4e73df;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(78,115,223,0.3);
+}
+
+/* Hover glow effect */
+.add-task button:hover,
+.filter button:hover {
+  box-shadow: 0 0 20px rgba(78,115,223,0.8), 0 0 30px rgba(28,200,138,0.5);
+  transform: scale(1.05);
+}
+
+/* Click/press effect */
+.add-task button:active,
+.filter button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(78,115,223,0.6), 0 0 15px rgba(28,200,138,0.3) inset;
+}
+
+/* Task action buttons (✔ and 🗑) */
+.task-actions button {
+  font-size: 1.2rem;
+  margin-left: 0.5rem;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+/* Hover glow */
+.task-actions button:hover.complete {
+  color: #1cc88a;
+  text-shadow: 0 0 8px #1cc88a, 0 0 12px #17a673;
+  transform: scale(1.2);
+}
+
+.task-actions button:hover.delete {
+  color: #e74a3b;
+  text-shadow: 0 0 8px #e74a3b, 0 0 12px #c12b1f;
+  transform: scale(1.2);
+}
+
+/* Click effect */
+.task-actions button:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+.stats {
+    margin-top: 1em;
+}
+/* Progress bar container */
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+}
+
+/* Progress fill with glow and animation */
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #1cc88a, #17a673, #1cc88a);
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
+  box-shadow: 0 0 10px #1cc88a, 0 0 20px #17a673, 0 0 30px #1cc88a inset;
+}
+
+/* Optional: animate gradient for extra effect */
+@keyframes glowGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.progress-fill {
+  background-size: 200% 200%;
+  animation: glowGradient 3s linear infinite;
+}
+
+.badges {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+#badgeContainer {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge {
+  background: #ffd700;
+  color: #333;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-weight: bold;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 0.5s;
+}
+
+.badge.unlocked {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+.daily-challenges {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+#dailyChallengeList {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: auto;
+}
+
+.challenge-item {
+  background: #fff;
+  margin-bottom: 0.8rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.challenge-item.completed {
+  background: #d1ffd1;
+  text-decoration: line-through;
+  color: #666;
+}
+
+.challenge-item button {
+  border: none;
+  background: #4e73df;
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.challenge-item button:hover {
+  background: #2e59d9;
+  transform: scale(1.1);
+}
+
+
+
+
+#motivationCard {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 250px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  z-index: 9999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: floatIn 0.6s ease-out forwards;
+
+    /* Glow effect */
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4), 0 0 30px rgba(78, 115, 223, 0.5);
+  animation: floatIn 0.6s ease-out forwards, glowPulse 2.5s infinite alternate;
+}
+
+
+
+/* Floating-in effect */
+@keyframes floatIn {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Glowing pulse animation */
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 10px rgba(78, 115, 223, 0.4), 0 0 20px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(78, 115, 223, 0.6), 0 0 40px rgba(255, 255, 255, 0.4); }
+  100% { box-shadow: 0 0 10px rgba(78, 115, 223, 0.4), 0 0 20px rgba(255, 255, 255, 0.2); }
+}
+
+/* Close button */
+#closeMotivation {
+  background: #e74a3b;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, background 0.2s;
+}
+
+
+
+.hidden {
+  display: none !important;
+}
+
+#motivationCard p {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #4e73df;
+  margin-right: 0.5rem;
+}
+
+#motivationCard button {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #e74a3b;
+  transition: 0.3s;
+}
+
+#motivationCard button:hover {
+  transform: scale(1.2);
+}
+
+/* Animation */
+@keyframes floatIn {
+  0% { transform: translateY(-50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes floatOut {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-50px); opacity: 0; }
+}
+
+
+/* Task Notes Modal */
+#noteModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  padding: 1rem;
+  display: none;
+  z-index: 1001;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+#noteModal textarea {
+  width: 100%;
+  height: 100px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  resize: none;
+  font-size: 0.95rem;
+}
+
+#noteModal button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #4e73df;
+  color: white;
+  transition: 0.3s;
+}
+
+#noteModal button:hover {
+  transform: scale(1.05);
+  background: #2e59d9;
+}
+
+#noteModalClose {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #e74a3b;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+
+header {
+  text-align: center;
+  padding: 2rem 0;
+  background-color: #4e73df;
+  position: relative;
+  overflow: hidden; /* ensures pseudo-element stays inside */
+  color: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Soft moving gradient behind the text */
+header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: slowRotate 20s linear infinite;
+  z-index: 0;
+}
+
+header h1 {
+  position: relative;
+  z-index: 1; /* keeps text above the glow */
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Smooth rotation animation */
+@keyframes slowRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Tracker</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+</head>
+<body>
+
+      <!-- Canvas Background -->
+  <canvas id="bgCanvas"></canvas>
+
+    <!-- Motivational Music -->
+  <audio id="motivationalMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop autoplay></audio>
+
+
+  
+  <header>
+    <h1>To-Do Tracker</h1>
+  </header>
+
+<section class="stats">
+  <span id="xpDisplay">XP: 0</span>
+  <span id="levelDisplay">Level: 1</span>
+  <span id="streakDisplay">Streak: 0 days</span>
+</section>
+
+
+
+  <main>
+    <section class="add-task">
+      <input type="text" id="taskInput" placeholder="Add a new task...">
+      <select id="categorySelect">
+        <option value="General">General</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+      <button id="addTaskBtn">Add Task</button>
+    </section>
+
+
+
+
+
+    <section class="progress">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="progressText">0% completed</span>
+    </section>
+
+    <section class="filter">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="General">General</button>
+      <button data-filter="Work">Work</button>
+      <button data-filter="Personal">Personal</button>
+      <button data-filter="Urgent">Urgent</button>
+    </section>
+
+    <ul id="taskList"></ul>
+
+ 
+
+     <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+  
+  </main>
+
+     <!-- Floating Motivation Card -->
+<div id="motivationCard" class="hidden">
+  <p id="motivationText">“Consistency is the key to success!”</p>
+  <button id="closeMotivation">✖</button>
+</div>
+
+
+
+<script>
+    // Make the card draggable
+let isDragging = false;
+let offsetX, offsetY;
+
+motivationCard.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  offsetX = e.clientX - motivationCard.getBoundingClientRect().left;
+  offsetY = e.clientY - motivationCard.getBoundingClientRect().top;
+  motivationCard.style.cursor = "grabbing";
+});
+
+document.addEventListener("mouseup", () => {
+  isDragging = false;
+  motivationCard.style.cursor = "grab";
+});
+
+document.addEventListener("mousemove", (e) => {
+  if (!isDragging) return;
+  motivationCard.style.left = `${e.clientX - offsetX}px`;
+  motivationCard.style.top = `${e.clientY - offsetY}px`;
+  motivationCard.style.bottom = "auto";
+  motivationCard.style.right = "auto";
+});
+
+
+</script>
+
+
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
